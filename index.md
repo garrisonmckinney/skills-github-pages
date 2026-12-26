@@ -1,4 +1,4 @@
 ---
-title: Home
+layout: home
 ---
-My name is Garrison McKinney, and I am a sophomore at the University of Tulsa. I am double majoring in Mechanical Engineering and Applied Artificial Intelligence. Come take a look at my endeavors!
+I build things, coach tennis, and also go to school. I'm a sophomore at the University of Tulsa, double majoring in mechanical engineering and applied AI, and I'm looking for an internship for summer 2027.

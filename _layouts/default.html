@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b4536">
+{% seo %}
+<link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preload" href="{{ '/assets/fonts/archivo.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+{% feed_meta %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+{% unless page.layout == 'home' %}<a class="name" href="{{ '/' | relative_url }}">{{ site.author }}</a>{% endunless %}
+<nav aria-label="Main">{% for n in site.data.nav %}<a href="{{ n.url | relative_url }}"{% if page.url == n.url %} aria-current="page"{% endif %}>{{ n.name }}</a>{% endfor %}</nav>
+</header>
+<main id="main">
+{{ content }}
+</main>
+<footer><span>{{ site.author }}</span><div class="links">{% include links.html %}</div></footer>
+</body>
+</html>

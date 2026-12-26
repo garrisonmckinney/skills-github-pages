@@ -1,0 +1,8 @@
+---
+layout: default
+---
+<header class="title"><h1>{{ page.title | escape }}</h1><p>{{ page.summary | escape }}</p></header>
+<article class="body">
+{% if page.cover %}<img class="cover" src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | default: page.title | escape }}">{% endif %}
+{% if page.specs %}<dl class="specs">{% for s in page.specs %}{% if s[1] %}<div><dt>{{ s[0] | escape }}</dt><dd>{{ s[1] | escape }}</dd></div>{% endif %}{% endfor %}</dl>{% endif %}
+{{ content }}<p><a href="{{ '/projects.html' | relative_url }}">All projects</a></p></article>

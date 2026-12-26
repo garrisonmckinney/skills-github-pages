@@ -1,0 +1,40 @@
+---
+layout: default
+---
+{%- assign projects = site.projects | sort: "order" -%}
+{%- assign atlas = site.pages | where: "name", "atlas.md" | first -%}
+{%- assign coaching = site.pages | where: "name", "tennis-coaching.md" | first -%}
+{%- assign post = site.posts | first -%}
+<section class="hero">
+<div class="intro"><h1>{{ site.author | replace_first: " ", "<br>" }}</h1><div>{{ content }}</div></div>
+<div class="plan">
+<div class="court">
+<div class="alley"></div>
+<div class="back">{% if site.photo %}<img src="{{ site.photo | relative_url }}" alt="{{ site.author }}">{% else %}{% include ball.html %}{% endif %}</div>
+<div class="serve near">
+{%- if projects.size > 0 -%}{%- assign p = projects[0] -%}{% include box.html url=p.url name=p.title text=p.summary %}
+{%- else -%}{% include box.html url="/projects.html" name="Projects" text="My engineering portfolio" %}{%- endif -%}
+{%- if projects.size > 1 -%}{%- assign p = projects[1] -%}{% include box.html url=p.url name=p.title text=p.summary %}
+{%- else -%}{% include box.html url=atlas.url name="ATLAS" text=atlas.short %}{%- endif -%}
+</div>
+<div class="net" aria-hidden="true"></div>
+<div class="serve far">
+{%- if projects.size > 1 -%}{% include box.html url=atlas.url name="ATLAS" text=atlas.short %}{% include box.html url=coaching.url name="Coaching" text=coaching.short %}
+{%- else -%}{% include box.html url=coaching.url name="Coaching" text=coaching.short %}{%- assign when = post.date | date: "%B %-d, %Y" -%}{% include box.html url="/writing/" name="Writing" text=post.title %}{%- endif -%}
+</div>
+<div class="back links">{% if site.photo %}{% include ball.html %}{% endif %}<a href="{{ '/about/' | relative_url }}">About me</a>{% include links.html %}</div>
+<div class="alley"></div>
+</div>
+<div class="dims wide" aria-hidden="true"><i><b>18 ft</b></i><i><b>21 ft</b></i><i><b>21 ft</b></i><i><b>18 ft</b></i></div>
+<div class="dims tall" aria-hidden="true"><i><b>36 ft</b></i></div>
+</div>
+</section>
+{% if projects.size > 0 %}
+<section class="band white"><h2>Projects</h2><div class="cards">{% for p in projects limit: 4 %}{% include card.html project=p %}{% endfor %}</div>
+{% if projects.size > 4 %}<p><a href="{{ '/projects.html' | relative_url }}">See all projects</a></p>{% endif %}</section>
+{% endif %}
+<section class="band blue three">
+<div><h2>ATLAS</h2><p>{{ atlas.summary }}</p><p><a href="{{ atlas.url | relative_url }}">More about ATLAS</a></p></div>
+<div><h2>Coaching</h2><p>{{ coaching.summary }}</p><p><a href="{{ coaching.url | relative_url }}">How to book me</a></p></div>
+<div><h2>Writing</h2>{% for q in site.posts limit: 3 %}<p><a href="{{ q.url | relative_url }}">{{ q.title | escape }}</a><br>{{ q.date | date: "%B %-d, %Y" }}</p>{% endfor %}</div>
+</section>

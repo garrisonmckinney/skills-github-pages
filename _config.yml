@@ -2,3 +2,32 @@ theme: minima
 title: Garrison McKinney's Personal Site
 description: I build things, coach tennis, and also go to school!
 author: Garrison McKinney
+url: https://garrisonmckinney.com
+
+# Your links. Anything left blank stays hidden on the site.
+github: https://github.com/garrisonmckinney
+linkedin:            # full address of your LinkedIn profile
+email:               # the address you want strangers to see
+resume:              # for example /assets/resume.pdf
+photo:               # for example /assets/garrison.jpg (a portrait works best)
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: page, image: /assets/share.png }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+
+plugins:
+  - jekyll-feed
+  - jekyll-redirect-from
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude: [README.md, EDITING.md, LICENSE, Gemfile, Gemfile.lock, vendor]
